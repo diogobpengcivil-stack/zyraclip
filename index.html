@@ -3,48 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
 <title>Zyraclip - Viral clips that actually sell</title>
-<meta name="description" content="Paste one long video. Get captioned clips with Viral Score and Sales Score. No credits, price per episode.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#050505;color:#fff}
-.wrap{max-width:1000px;margin:auto;padding:24px}
-.logo{font-size:28px;font-weight:900}.logo span{color:#b6ff00}
-h1{font-size:52px;line-height:1.02;margin:48px 0 16px}h1 span{color:#b6ff00}
-p{color:#cfcfcf;font-size:18px;line-height:1.5}
-input{width:100%;padding:16px;border-radius:14px;border:1px solid #333;background:#111;color:#fff;font-size:16px}
-button{width:100%;padding:17px;margin-top:12px;border:0;border-radius:14px;background:#b6ff00;color:#000;font-size:18px;font-weight:900}
-.small{font-size:14px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:36px 0}
-.card{background:#111;border:1px solid #2a2a2a;border-radius:20px;padding:22px}
-.pop{border:2px solid #b6ff00}
-.price{font-size:40px;font-weight:900;color:#b6ff00}
-.badge{display:inline-block;background:#b6ff00;color:#000;padding:5px 10px;border-radius:20px;font-weight:900;font-size:13px}
-footer{color:#888;text-align:center;padding:36px 0}
+*{box-sizing:border-box}body{margin:0;background:#0a0f0d;color:#fff;font-family:Arial,sans-serif}
+.wrap{max-width:900px;margin:auto;padding:48px 20px;text-align:center}
+.logo{font-size:34px;font-weight:900}.logo span,h1 span{color:#22ff88}
+h1{font-size:48px;line-height:1.05;margin:28px 0 16px}p{color:#c9d1cc;font-size:18px;line-height:1.5}
+form{margin:28px auto 10px;max-width:520px;display:grid;gap:12px}
+input{padding:16px;border-radius:12px;border:1px solid #2a3530;background:#121916;color:#fff;font-size:16px}
+button{padding:16px;border:0;border-radius:12px;background:#22ff88;color:#04120a;font-size:17px;font-weight:800}
+.small{font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:28px 0}
+.card{background:#121916;border:1px solid #22302a;border-radius:18px;padding:24px;text-align:left}
+.card h2,.card h3{margin-top:0}.price{font-size:36px;font-weight:900;color:#22ff88}
+.pop{border-color:#22ff88}.badge{background:#22ff88;color:#04120a;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800}
+footer{color:#7d8a82;margin-top:36px;font-size:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="logo">Zyra<span>clip</span></div>
+<div class="logo" translate="no">Zyra<span>clip</span></div>
 <h1>Viral clips that <span>actually sell.</span></h1>
-<p>Paste one long video. Get captioned clips with Viral Score and Sales Score, in English, Spanish and Portuguese. No credits, price per episode.</p>
-<form onsubmit="event.preventDefault();document.getElementById('msg').textContent='You are on the list. We will email you when your first free episode is ready.'">
-<input type="email" required placeholder="Your best email">
-<button>Get my first clips free</button>
+<p>Paste one long video. Get captioned clips in English, Spanish and Portuguese, each with a Viral Score and a Sales Score. No credits. Ever.</p>
+<form action="https://formspree.io/f/xwlbwkgq" method="POST">
+<input type="email" name="email" required placeholder="Your email">
+<input type="url" name="episode_link" placeholder="Link to your episode or video (optional)">
+<button type="submit">Get my first clips free</button>
 </form>
-<p class="small" id="msg">First episode free. No credit card.</p>
+<p class="small">First episode free. No credit card required.</p>
 <div class="grid">
-<div class="card"><h2>For Coaches</h2><p>Turn one live or podcast into clips that bring clients, not just views.</p></div>
-<div class="card"><h2>Para Inmobiliarias</h2><p>Convierte una visita o entrevista en clips que traen compradores.</p></div>
-<div class="card"><h2>Para Podcasts</h2><p>Um episódio vira cortes legendados prontos para baixar e publicar onde você quiser.</p></div>
+<div class="card"><h2>For Coaches</h2><p>Your next client is hiding in your last video.</p></div>
+<div class="card"><h2>Para Inmobiliarias</h2><p>Un tour, diez videos que venden la casa.</p></div>
+<div class="card"><h2>Para Podcasts</h2><p>Seu episódio inteiro trabalhando por você.</p></div>
 </div>
 <h2>Simple pricing. No credits. Ever.</h2>
 <div class="grid">
-<div class="card"><h3>Starter</h3><div class="price">$29</div><p>per month<br>4 episodes, 40 clips<br>$0.58 per clip on annual</p><p>Annual: $23/month, $276 charged once a year.</p></div>
-<div class="card pop"><span class="badge">Most Popular</span><h3>Growth</h3><div class="price">$59</div><p>per month<br>10 episodes, 100 clips, 3 languages<br>$0.47 per clip on annual</p><p>Annual: $47/month, $564 charged once a year.</p></div>
-<div class="card"><span class="badge">Best Value</span><h3>Pro</h3><div class="price">$99</div><p>per month<br>25 episodes, 250 clips, 3 team seats<br>$0.32 per clip on annual</p><p>Annual: $79/month, $948 charged once a year.</p></div>
+<div class="card"><h3>Starter</h3><div class="price">$29/mo</div><p>4 episodes per month, up to 40 clips.</p></div>
+<div class="card pop"><span class="badge">Most popular</span><h3>Growth</h3><div class="price">$59/mo</div><p>10 episodes per month, up to 100 clips, 3 languages.</p></div>
+<div class="card"><h3>Pro</h3><div class="price">$99/mo</div><p>25 episodes per month, up to 250 clips.</p></div>
 </div>
-<p>7-day money-back guarantee on your first purchase. Cancel in 1 click and keep access until the end of the period you paid for. No hidden fees, no surprises.</p>
-<footer>Zyraclip 2026. First real customer stories coming soon.</footer>
+<p>7-day money-back guarantee on your first paid plan.</p>
+<footer translate="no">Zyraclip 2026. First real customers get founding pricing.</footer>
 </div>
 </body>
 </html>
