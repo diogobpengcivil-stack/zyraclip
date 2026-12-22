@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zyraclip — Sign in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="section-wrap" style="padding:40px 0">
+  <div class="section-heading"><h2>Your <em>account</em></h2></div>
+  <form class="lead-form" id="auth">
+    <label>Email<input id="email" type="email" autocomplete="email" required></label>
+    <label>Password<input id="password" type="password" minlength="8" required></label>
+    <button class="button" value="in">Sign in</button>
+    <button class="button" value="up">Create free account</button>
+    <p class="form-status" id="status" role="status"></p>
+  </form>
+  <div class="lead-form" id="account" style="display:none">
+    <p id="info"></p>
+    <button class="button" id="out">Sign out</button>
+  </div>
+  <p style="text-align:center"><a href="/">← Back to home</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db = supabase.createClient(
+  "https://jcvwmordawehhuojhfgt.supabase.co",
+  "sb_publishable_guTKOuyJ-ISUrrftcpV9Nw_UL4UqGvb"
+);
+const $ = id => document.getElementById(id);
+
+async function show() {
+  const { data: { session } } = await db.auth.getSession();
+  $("auth").style.display = session ? "none" : "";
+  $("account").style.display = session ? "" : "none";
+  if (!session) return;
+  const { data } = await db.from("profiles")
+    .select("trial_used, plan").single();
+  $("info").textContent = data
+    ? `${session.user.email} · Plan: ${data.plan} · Free trial: ${data.trial_used ? "used" : "available"}`
+    : "Could not load your profile.";
+}
+
+$("auth").addEventListener("submit", async e => {
+  e.preventDefault();
+  const creds = { email: $("email").value, password: $("password").value };
+  const signUp = e.submitter?.value === "up";
+  $("status").textContent = "Please wait...";
+  const { error } = signUp
+    ? await db.auth.signUp({ ...creds, options: { emailRedirectTo: "https://zyraclip.com/login.html" } })
+    : await db.auth.signInWithPassword(creds);
+  $("status").textContent = error ? error.message
+    : signUp ? "Check your email to confirm your account." : "";
+  show();
+});
+
+$("out").addEventListener("cl
