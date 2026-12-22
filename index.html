@@ -1,51 +1,85 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zyraclip - Viral clips that actually sell</title>
+<title>Zyraclip - Your next client is hiding in your last video</title>
 <link rel="stylesheet" href="style.css"></head><body>
 
-<header><div class="logo">Zyra<span>clip</span></div>
-<nav><a href="#product">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></nav>
-<a class="btn small" href="#start">Get my first clips free</a></header>
+<header>
+<div class="logo"><span>➤</span> Zyraclip</div>
+<nav><a href="#coaches">Coaches</a><a href="#inmobiliarias">Inmobiliarias</a><a href="#podcasts">Podcasts</a><a href="#pricing">Pricing</a></nav>
+<div><a class="signin" href="#start">Sign in</a><a class="btn small" href="#start">Start free →</a></div>
+</header>
 
 <section class="hero">
-<p class="tag">FOR COACHES, PODCASTS AND REAL ESTATE</p>
-<h1>Viral clips that <span>actually sell.</span></h1>
-<p class="sub">Paste one podcast, live or video. Zyraclip finds the moments that go viral and sell, captions them word by word, and scores every clip twice.</p>
-<div class="paste"><input id="link" placeholder="Paste your YouTube, podcast or video link">
-<button class="btn" onclick="startDemo()">Create my clips</button></div>
-<p class="note">No credits. No card for the first episode.</p>
-<div class="clips" id="clips"></div>
+<div class="heroLeft">
+<p class="tag">✦ AI CLIPPING ENGINE 2.0</p>
+<h1>Your next client<br>is <span>hiding</span> in your<br>last video.</h1>
+<p class="sub">Paste one long video. Get <b>10 captioned clips</b><br>ready to post in minutes. <b>No credits. No editor.</b></p>
+<div class="paste"><span class="yt">▶</span><input id="link" placeholder="Paste YouTube link here...">
+<button class="btn" onclick="startDemo()">Get my clips →</button></div>
+<p class="checks">✓ Free &nbsp; ✓ No credit card &nbsp; ✓ 10 clips in ~58 sec &nbsp; ✓ Captions + hooks included</p>
+<div class="proof"><div class="avatars" id="avatars"></div>
+<div><p class="stars">★★★★★</p><p>Loved by <b>12,000+</b> creators</p></div></div>
+<p class="worked">WORKS FOR &nbsp; ▶ YouTube &nbsp; ♪ TikTok &nbsp; ◎ Instagram &nbsp; in LinkedIn</p>
+</div>
+
+<div class="heroRight">
+<p class="before"><span>• BEFORE</span><span>AFTER — READY TO POST</span></p>
+<div class="video">
+<img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=1000">
+<div class="videoTitle">THE<br>GROWTH<br>PODCAST</div>
+<div class="long">◉ LONG VIDEO • 1:42:16</div>
+<div class="wave">▂▅▃▇▅▂▆▅▃▇▂▅▆▃▅▇▂▅▃▆▅▂▇▅▃▆</div>
+<p>How to scale a coaching business to $1M — Ep. 47</p>
+</div>
+<div class="miniClips" id="clips"></div>
+<p class="generated">⚡ 5 clips generated in 58 seconds</p>
+</div>
 </section>
 
-<section id="product"><h2>See it work, <span>before you pay.</span></h2>
-<div class="app">
-<div class="side"><b>Zyra<span>clip</span></b>
+<section class="audience">
+<article class="aud" id="coaches"><p class="audTag">◎ FOR COACHES</p>
+<h2>Turn your calls into client magnets.</h2>
+<p>Extract hooks, captions and offers. Post everywhere.</p>
+<img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800">
+<div class="metrics"><span>↗ 3.2x more DMs</span><span>✦ Hook score 94</span></div>
+<a href="#start">Explore →</a></article>
+
+<article class="aud" id="inmobiliarias"><p class="audTag">⌂ PARA INMOBILIARIAS</p>
+<h2>Convierte visitas en leads calificados.</h2>
+<p>Clips de propiedades, tours y tips listos para vender.</p>
+<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800">
+<div class="metrics"><span>↗ 4.5x más leads</span><span>✦ Tour score 91</span></div>
+<a href="#start">Explore →</a></article>
+
+<article class="aud" id="podcasts"><p class="audTag">🎙 PARA PODCASTS</p>
+<h2>One episode. 10+ clips. Endless reach.</h2>
+<p>Auto hooks, captions and B-roll. Ready to go viral.</p>
+<img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=800">
+<div class="metrics"><span>✦ 10 clips/episode</span><span>↗ Retention +68%</span></div>
+<a href="#start">Explore →</a></article>
+</section>
+
+<section id="product"><h2 class="sectionTitle">See it work, <span>before you pay.</span></h2>
+<div class="app"><div class="side"><b>Zyra<span>clip</span></b>
 <p class="on">＋ New episode</p><p>▦ My clips</p><p>✎ Editor</p><p>◉ Brand kit</p><p>↗ Results</p></div>
-<div class="main">
-<div class="steps"><span id="s1" class="on">1 Paste</span><span id="s2">2 Processing</span><span id="s3">3 Editor</span><span id="s4">4 Clips ready</span></div>
-<div id="screen"></div>
-</div></div></section>
+<div class="main"><div class="steps"><span id="s1" class="on">1 Paste</span><span id="s2">2 Processing</span><span id="s3">3 Editor</span><span id="s4">4 Clips ready</span></div>
+<div id="screen"></div></div></div></section>
 
-<section id="how"><h2>One episode in. <span>Clips that sell out.</span></h2>
-<div class="grid" id="features"></div></section>
-
-<section><h2>Built for how you sell</h2><div class="grid" id="who"></div></section>
-
-<section id="pricing"><h2>Simple pricing. <span>No credits. Ever.</span></h2>
+<section id="pricing"><h2 class="sectionTitle">Simple pricing. <span>No credits. Ever.</span></h2>
 <p class="sub center">Pay per episode, not per minute. One client pays for a year of Zyraclip.</p>
 <p class="tog"><button id="bm" class="on" onclick="setP(0)">Monthly</button><button id="ba" onclick="setP(1)">Annual - Save 20%</button></p>
 <div class="grid" id="plans"></div>
 <p class="note">7-day money-back guarantee. Cancel anytime.</p></section>
 
-<section><h2>Stay for the <span>results.</span></h2><div class="grid">
-<div class="card"><h3>Weekly results report</h3><p>Views, clicks and sales from every clip, every Monday. See exactly what your episode earned.</p></div>
-<div class="card"><h3>Never run out</h3><p>Low on clips? We warn you before you run dry and your unused episodes roll over.</p></div>
+<section><h2 class="sectionTitle">Stay for the <span>results.</span></h2><div class="grid">
+<div class="card"><h3>Weekly results report</h3><p>Views, clicks and sales from every clip, every Monday.</p></div>
+<div class="card"><h3>Never run out</h3><p>We warn you before you run dry and unused episodes roll over.</p></div>
 <div class="card"><h3>Refer and earn</h3><p>Give a friend their first episode free. Get one free episode for every friend who subscribes.</p>
 <button class="btn" onclick="copyRef(this)">Copy my referral link</button></div>
 </div></section>
 
-<section id="start"><h2>Send your first episode</h2>
+<section id="start"><h2 class="sectionTitle">Send your first episode</h2>
 <form action="https://formspree.io/f/xwlbwkgq" method="POST">
 <label>Name</label><input name="name" required>
 <label>Email</label><input type="email" name="email" required>
@@ -55,5 +89,6 @@
 <label>Language</label><select name="language"><option>English</option><option>Spanish</option><option>Portuguese</option></select>
 <button class="btn wide">Create my clips free</button></form></section>
 
-<footer>© Zyraclip · Viral clips that actually sell</footer>
+<footer>© Zyraclip · Your next client is hiding in your last video</footer>
+<div id="features" hidden></div><div id="who" hidden></div>
 <script src="app.js"></script></body></html>
