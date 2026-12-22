@@ -1,55 +1,59 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zyraclip - Viral clips that actually sell</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#050505;color:#fff}a{text-decoration:none}
-.wrap{max-width:1120px;margin:auto;padding:24px 20px}nav{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:30px;font-weight:900}.logo span,.g{color:#22c55e}.nav a{color:#ddd;margin-left:22px}
-.btn{display:inline-block;background:#22c55e;color:#000;font-weight:800;padding:15px 24px;border-radius:10px;text-align:center}
-.hero{text-align:center;padding:70px 0 40px}h1{font-size:56px;line-height:1.05}
-.sub{color:#bbb;font-size:19px;line-height:1.55;max-width:720px;margin:auto;text-align:center}
-.paste{display:flex;gap:10px;max-width:720px;margin:32px auto 12px}
-.paste input{flex:1;padding:16px;border-radius:10px;border:1px solid #333;background:#111;color:#fff}
-.note{color:#999;text-align:center}.row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.clip{width:210px;height:350px;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid #2a2a2a}
-.clip b{font-size:24px;text-transform:uppercase}.sc{display:flex;gap:8px;margin-top:14px}
-.sc span{background:#000a;border:1px solid #22c55e;border-radius:8px;padding:7px 9px;font-size:13px}
-section{padding:56px 0}h2{text-align:center;font-size:40px}
-.card{background:#101010;border:1px solid #2b2b2b;border-radius:18px;padding:28px;width:340px;position:relative}
-.hot{border:2px solid #22c55e}.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#22c55e;color:#000;font-weight:900;padding:6px 14px;border-radius:20px;font-size:13px}
-.card p,.card li{color:#bbb;line-height:1.55}.price{font-size:44px;font-weight:900}.price small{font-size:16px;color:#bbb}
-.card .btn{display:block;margin-top:20px}.tog{text-align:center}
-.tog button{background:#181818;color:#fff;border:1px solid #333;padding:12px 22px;font-weight:800;cursor:pointer}
-.tog .on{background:#22c55e;color:#000}
-form{max-width:540px;margin:auto;background:#101010;border:1px solid #2b2b2b;border-radius:18px;padding:26px}
-label{display:block;margin:14px 0 6px;font-weight:800}
-form input,form select{width:100%;padding:14px;border-radius:10px;border:1px solid #333;background:#000;color:#fff}
-form button{width:100%;margin-top:20px;border:0}footer{text-align:center;color:#888;padding:30px}
-@media(max-width:700px){h1{font-size:40px}.nav{display:none}.paste{flex-direction:column}.card{width:100%}}
-</style></head><body><div class="wrap">
-<nav><div class="logo">Zyra<span>clip</span></div>
-<div class="nav"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a class="btn" style="padding:11px 18px" href="#start">Get my first clips free</a></div></nav>
+<link rel="stylesheet" href="style.css"></head><body>
 
-<div class="hero"><h1>Viral clips that <span class="g">actually sell.</span></h1>
+<header><div class="logo">Zyra<span>clip</span></div>
+<nav><a href="#product">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></nav>
+<a class="btn small" href="#start">Get my first clips free</a></header>
+
+<section class="hero">
+<p class="tag">FOR COACHES, PODCASTS AND REAL ESTATE</p>
+<h1>Viral clips that <span>actually sell.</span></h1>
 <p class="sub">Paste one podcast, live or video. Zyraclip finds the moments that go viral and sell, captions them word by word, and scores every clip twice.</p>
-<div class="paste"><input placeholder="Paste your YouTube, podcast or video link"><a class="btn" href="#start">Get my first clips free</a></div>
+<div class="paste"><input id="link" placeholder="Paste your YouTube, podcast or video link">
+<button class="btn" onclick="startDemo()">Create my clips</button></div>
 <p class="note">No credits. No card for the first episode.</p>
-<div class="row">
-<div class="clip" style="background:linear-gradient(160deg,#14532d,#000 65%)"><b>Nobody cares about your offer</b><div class="sc"><span>Viral 94</span><span>Sales 91</span></div></div>
-<div class="clip" style="background:linear-gradient(160deg,#7c2d12,#000 65%)"><b>Stop posting and hoping</b><div class="sc"><span>Viral 92</span><span>Sales 89</span></div></div>
-<div class="clip" style="background:linear-gradient(160deg,#1e3a8a,#000 65%)"><b>Your next client is watching</b><div class="sc"><span>Viral 90</span><span>Sales 93</span></div></div>
-<div class="clip" style="background:linear-gradient(160deg,#581c87,#000 65%)"><b>One episode. Ten clips.</b><div class="sc"><span>Viral 91</span><span>Sales 88</span></div></div>
-</div></div>
+<div class="clips" id="clips"></div>
+</section>
 
-<section id="how"><h2>One episode in. <span class="g">Clips that sell out.</span></h2>
-<p class="sub">1. Paste the link &nbsp; 2. Go Viral, Sell More, or Both &nbsp; 3. English, Spanish or Portuguese</p>
-<div class="row">
-<div class="card"><h3>Viral Score + Sales Score</h3><p>Every clip gets two scores, so you know what spreads and what sells before you post.</p></div>
-<div class="card"><h3>Word-by-word captions</h3><p>Captions people read without sound, in your logo, colors and font.</p></div>
-<div class="card"><h3>Hook, title and post copy</h3><p>Written for you, with your call to action on every clip.</p></div>
+<section id="product"><h2>See it work, <span>before you pay.</span></h2>
+<div class="app">
+<div class="side"><b>Zyra<span>clip</span></b>
+<p class="on">＋ New episode</p><p>▦ My clips</p><p>✎ Editor</p><p>◉ Brand kit</p><p>↗ Results</p></div>
+<div class="main">
+<div class="steps"><span id="s1" class="on">1 Paste</span><span id="s2">2 Processing</span><span id="s3">3 Editor</span><span id="s4">4 Clips ready</span></div>
+<div id="screen"></div>
+</div></div></section>
+
+<section id="how"><h2>One episode in. <span>Clips that sell out.</span></h2>
+<div class="grid" id="features"></div></section>
+
+<section><h2>Built for how you sell</h2><div class="grid" id="who"></div></section>
+
+<section id="pricing"><h2>Simple pricing. <span>No credits. Ever.</span></h2>
+<p class="sub center">Pay per episode, not per minute. One client pays for a year of Zyraclip.</p>
+<p class="tog"><button id="bm" class="on" onclick="setP(0)">Monthly</button><button id="ba" onclick="setP(1)">Annual - Save 20%</button></p>
+<div class="grid" id="plans"></div>
+<p class="note">7-day money-back guarantee. Cancel anytime.</p></section>
+
+<section><h2>Stay for the <span>results.</span></h2><div class="grid">
+<div class="card"><h3>Weekly results report</h3><p>Views, clicks and sales from every clip, every Monday. See exactly what your episode earned.</p></div>
+<div class="card"><h3>Never run out</h3><p>Low on clips? We warn you before you run dry and your unused episodes roll over.</p></div>
+<div class="card"><h3>Refer and earn</h3><p>Give a friend their first episode free. Get one free episode for every friend who subscribes.</p>
+<button class="btn" onclick="copyRef(this)">Copy my referral link</button></div>
 </div></section>
 
-<section><h2>Built for how you sell</h2><div class="row">
-<div class="card"><h3>For Coaches</h3><p>Your next client is hiding in your last video.</p><a class="btn" href="#start">Get my first clips free</a></div>
-<div class="card"><h3>Para Inmobiliarias</h3><p>Un tour, diez videos que venden la casa.</p><a class="btn" href="#start">Crear mis clips gratis</a></div>
-<div
+<section id="start"><h2>Send your first episode</h2>
+<form action="https://formspree.io/f/xwlbwkgq" method="POST">
+<label>Name</label><input name="name" required>
+<label>Email</label><input type="email" name="email" required>
+<label>WhatsApp</label><input name="whatsapp" required>
+<label>Episode link</label><input name="episode_link" id="episodeLink" required placeholder="YouTube, Spotify or Drive link">
+<label>Goal</label><select name="goal"><option>Both: go viral and sell</option><option>Go viral</option><option>Sell more</option></select>
+<label>Language</label><select name="language"><option>English</option><option>Spanish</option><option>Portuguese</option></select>
+<button class="btn wide">Create my clips free</button></form></section>
+
+<footer>© Zyraclip · Viral clips that actually sell</footer>
+<script src="app.js"></script></body></html>
