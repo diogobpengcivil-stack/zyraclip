@@ -3,11 +3,11 @@ document.getElementById('avatars').innerHTML=avatars.map(function(a){
 return '<img src="https://images.unsplash.com/'+a+'?w=100">'}).join('');
 
 var clips=[
-["The $10k/mo mistake","0:38","A93","photo-1560250097-0b93528c311a"],
-["Why coaches stay broke","0:44","A91","photo-1507003211169-0a1dd7228f2d"],
-["Stop selling features","0:31","A89","photo-1573496359142-b8d87734a5a2"],
-["Your offer is unclear","0:47","A92","photo-1519085360753-af0119f7cbe7"],
-["Post this daily","0:36","A90","photo-1539571696357-5a69c17a67c6"]];
+["Stop posting content nobody","0:38","A93","photo-1506794778202-cad84cf45f1d"],
+["The real reason clients don't buy","0:44","A91","photo-1507003211169-0a1dd7228f2d"],
+["Here's what I do different.","0:31","A89","photo-1500648767791-00dcc994a43e"],
+["You need system not more hustle","0:47","A87","photo-1472099645785-5658abf4ff4e"],
+["Post this. Get clients.","0:36","A85","photo-1519085360753-af0119f7cbe7"]];
 document.getElementById('clips').innerHTML=clips.map(function(c){
 return '<div class="mini" style="background-image:url(https://images.unsplash.com/'+c[3]+'?w=500)">'+
 '<span class="score">'+c[2]+'</span><div><span class="time">▶ '+c[1]+'</span><b>'+c[0]+'</b></div></div>'}).join('');
@@ -50,12 +50,12 @@ setTimeout(showEditor,1800);
 }
 function showEditor(){step(3);
 document.getElementById('screen').innerHTML=
-'<div class="editor"><div class="phone"><b>The $10k/mo mistake</b>'+
-'<div class="caption" id="caption">THE $10K/MO</div>'+
+'<div class="editor"><div class="phone"><b>Stop posting content nobody</b>'+
+'<div class="caption" id="caption">STOP POSTING</div>'+
 '<div><span class="pill">Viral 94</span><span class="pill">Sales 91</span></div></div>'+
 '<div class="screenCard"><h3>Editor</h3>'+
-'<p class="check"><b>Hook:</b> The $10k/mo mistake<br>'+
-'<b>Title:</b> Why coaches stay broke<br>'+
+'<p class="check"><b>Hook:</b> Stop posting content nobody<br>'+
+'<b>Title:</b> The real reason clients don\'t buy<br>'+
 '<b>Call to action:</b> Link in bio<br>'+
 '<b>Brand:</b> Your logo, colors and font</p>'+
 '<button class="btn" onclick="changeCaption()">Preview captions</button> '+
@@ -63,7 +63,7 @@ document.getElementById('screen').innerHTML=
 }
 var capIndex=0;
 function changeCaption(){
-var words=["THE $10K/MO","MISTAKE","COACHES MAKE","EVERY DAY"];
+var words=["STOP POSTING","CONTENT","NOBODY","WANTS TO WATCH"];
 capIndex=(capIndex+1)%words.length;
 document.getElementById('caption').textContent=words[capIndex];
 }
