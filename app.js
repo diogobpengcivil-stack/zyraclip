@@ -1,24 +1,16 @@
+var avatars=["photo-1500648767791-00dcc994a43e","photo-1494790108377-be9c29b29330","photo-1506794778202-cad84cf45f1d","photo-1438761681033-6461ffad8d80","photo-1472099645785-5658abf4ff4e"];
+document.getElementById('avatars').innerHTML=avatars.map(function(a){
+return '<img src="https://images.unsplash.com/'+a+'?w=100">'}).join('');
+
 var clips=[
-["Nobody cares about your offer",94,91,"#14532d"],
-["Stop posting and hoping",92,89,"#7c2d12"],
-["Your next client is watching",90,93,"#1e3a8a"],
-["One episode. Ten clips.",91,88,"#581c87"]];
+["The $10k/mo mistake","0:38","A93","photo-1560250097-0b93528c311a"],
+["Why coaches stay broke","0:44","A91","photo-1507003211169-0a1dd7228f2d"],
+["Stop selling features","0:31","A89","photo-1573496359142-b8d87734a5a2"],
+["Your offer is unclear","0:47","A92","photo-1519085360753-af0119f7cbe7"],
+["Post this daily","0:36","A90","photo-1539571696357-5a69c17a67c6"]];
 document.getElementById('clips').innerHTML=clips.map(function(c){
-return '<div class="clip" style="background:linear-gradient(160deg,'+c[3]+',#000 68%)"><b>'+c[0]+'</b><div><span class="pill">Viral '+c[1]+'</span><span class="pill">Sales '+c[2]+'</span></div></div>'}).join('');
-
-var features=[
-["Viral Score + Sales Score","Every clip gets two scores, so you know what spreads and what sells before you post."],
-["Word-by-word captions","Captions people read without sound, in your logo, colors and font."],
-["Hook, title and post copy","Written for you, with your call to action on every clip."]];
-document.getElementById('features').innerHTML=features.map(function(f){
-return '<div class="card"><h3>'+f[0]+'</h3><p>'+f[1]+'</p></div>'}).join('');
-
-var who=[
-["For Coaches","Your next client is hiding in your last video.","Get my first clips free"],
-["Para Inmobiliarias","Un tour, diez videos que venden la casa.","Crear mis clips gratis"],
-["Para Podcasts","Seu episódio inteiro trabalhando por você.","Gerar meus cortes grátis"]];
-document.getElementById('who').innerHTML=who.map(function(w){
-return '<div class="card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p><a class="btn" href="#start">'+w[2]+'</a></div>'}).join('');
+return '<div class="mini" style="background-image:url(https://images.unsplash.com/'+c[3]+'?w=500)">'+
+'<span class="score">'+c[2]+'</span><div><span class="time">▶ '+c[1]+'</span><b>'+c[0]+'</b></div></div>'}).join('');
 
 var plans=[
 ["Starter",29,23,"4 episodes/month, up to 40 clips|Viral Score + Sales Score|Captions in 1 language|Your logo, colors and font|Hook, title and post copy","https://buy.stripe.com/6oU14mdwga9466q84CeUU00","https://buy.stripe.com/eVq3cu3VGchc9iC70yeUU05",""],
@@ -49,7 +41,7 @@ function showProcessing(){step(2);
 document.getElementById('screen').innerHTML=
 '<div class="screenCard"><h3>Processing your episode...</h3>'+
 '<div class="bar"><i id="progress"></i></div>'+
-'<p class="check" id="checks"><b>✓</b> Transcribing every word<br>'+
+'<p class="check"><b>✓</b> Transcribing every word<br>'+
 '<b>✓</b> Finding viral moments<br>'+
 '<b>✓</b> Scoring what sells<br>'+
 '○ Captioning word by word</p></div>';
@@ -58,12 +50,12 @@ setTimeout(showEditor,1800);
 }
 function showEditor(){step(3);
 document.getElementById('screen').innerHTML=
-'<div class="editor"><div class="phone"><b>Nobody cares about your offer</b>'+
-'<div class="caption" id="caption">NOBODY CARES</div>'+
+'<div class="editor"><div class="phone"><b>The $10k/mo mistake</b>'+
+'<div class="caption" id="caption">THE $10K/MO</div>'+
 '<div><span class="pill">Viral 94</span><span class="pill">Sales 91</span></div></div>'+
 '<div class="screenCard"><h3>Editor</h3>'+
-'<p class="check"><b>Hook:</b> Nobody cares about your offer<br>'+
-'<b>Title:</b> The offer mistake costing you clients<br>'+
+'<p class="check"><b>Hook:</b> The $10k/mo mistake<br>'+
+'<b>Title:</b> Why coaches stay broke<br>'+
 '<b>Call to action:</b> Link in bio<br>'+
 '<b>Brand:</b> Your logo, colors and font</p>'+
 '<button class="btn" onclick="changeCaption()">Preview captions</button> '+
@@ -71,7 +63,7 @@ document.getElementById('screen').innerHTML=
 }
 var capIndex=0;
 function changeCaption(){
-var words=["NOBODY CARES","ABOUT YOUR","OFFER","THEY CARE","ABOUT RESULTS"];
+var words=["THE $10K/MO","MISTAKE","COACHES MAKE","EVERY DAY"];
 capIndex=(capIndex+1)%words.length;
 document.getElementById('caption').textContent=words[capIndex];
 }
@@ -79,8 +71,8 @@ function showReady(){step(4);
 document.getElementById('screen').innerHTML=
 '<h3>Your clips are ready</h3><div class="ready">'+
 clips.slice(0,3).map(function(c){
-return '<div class="clip" style="background:linear-gradient(160deg,'+c[3]+',#000 68%)"><b>'+c[0]+'</b>'+
-'<div><span class="pill">Viral '+c[1]+'</span><span class="pill">Sales '+c[2]+'</span></div></div>'}).join('')+
+return '<div class="clip" style="background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.88)),url(https://images.unsplash.com/'+c[3]+'?w=600) center/cover"><b>'+c[0]+'</b>'+
+'<div><span class="pill">'+c[2]+'</span><span class="pill">▶ '+c[1]+'</span></div></div>'}).join('')+
 '</div><p class="check">Hook, title, post copy and call to action included with every clip.</p>'+
 '<a class="btn" href="#start">Get my first clips free</a> '+
 '<button class="btn" onclick="showPaste()">Try another episode</button>';
