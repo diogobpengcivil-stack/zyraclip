@@ -9,50 +9,60 @@
 <body>
 <main class="section-wrap" style="padding:40px 0">
   <div class="section-heading"><h2>Your <em>account</em></h2></div>
-  <form class="lead-form" id="auth">
-    <label>Email<input id="email" type="email" autocomplete="email" required></label>
-    <label>Password<input id="password" type="password" minlength="8" required></label>
-    <button class="button" value="in">Sign in</button>
-    <button class="button" value="up">Create free account</button>
-    <p class="form-status" id="status" role="status"></p>
-  </form>
+  <div class="lead-form" id="auth">
+    <label>Email<input id="email" type="email" autocomplete="email"></label>
+    <label>Password<input id="password" type="password"></label>
+    <button class="button" type="button" id="signin">Sign in</button>
+    <button class="button" type="button" id="signup">Create free account</button>
+  </div>
   <div class="lead-form" id="account" style="display:none">
     <p id="info"></p>
-    <button class="button" id="out">Sign out</button>
+    <button class="button" type="button" id="out">Sign out</button>
   </div>
+  <p id="msg" style="text-align:center;color:#fff">Script not loaded</p>
   <p style="text-align:center"><a href="/">← Back to home</a></p>
 </main>
+<script>
+window.onerror = m => { document.getElementById("msg").textContent = "Error: " + m; };
+window.onunhandledrejection = e => window.onerror(e.reason?.message || e.reason);
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const db = supabase.createClient(
+const db = window.supabase.createClient(
   "https://jcvwmordawehhuojhfgt.supabase.co",
   "sb_publishable_guTKOuyJ-ISUrrftcpV9Nw_UL4UqGvb"
 );
-const $ = id => document.getElementById(id);
+const el = id => document.getElementById(id);
+const say = text => { el("msg").textContent = text; };
 
 async function show() {
   const { data: { session } } = await db.auth.getSession();
-  $("auth").style.display = session ? "none" : "";
-  $("account").style.display = session ? "" : "none";
+  el("auth").style.display = session ? "none" : "";
+  el("account").style.display = session ? "" : "none";
   if (!session) return;
-  const { data } = await db.from("profiles")
+  const { data, error } = await db.from("profiles")
     .select("trial_used, plan").single();
-  $("info").textContent = data
-    ? `${session.user.email} · Plan: ${data.plan} · Free trial: ${data.trial_used ? "used" : "available"}`
-    : "Could not load your profile.";
+  el("info").textContent = error ? error.message
+    : `${session.user.email} · Plan: ${data.plan} · Free trial: ${data.trial_used ? "used" : "available"}`;
 }
 
-$("auth").addEventListener("submit", async e => {
-  e.preventDefault();
-  const creds = { email: $("email").value, password: $("password").value };
-  const signUp = e.submitter?.value === "up";
-  $("status").textContent = "Please wait...";
-  const { error } = signUp
-    ? await db.auth.signUp({ ...creds, options: { emailRedirectTo: "https://zyraclip.com/login.html" } })
-    : await db.auth.signInWithPassword(creds);
-  $("status").textContent = error ? error.message
-    : signUp ? "Check your email to confirm your account." : "";
+async function send(isNew) {
+  const email = el("email").value.trim();
+  const password = el("password").value;
+  if (!email || password.length < 8) return say("Enter your email and a password with 8+ characters.");
+  say("Please wait...");
+  const { error } = isNew
+    ? await db.auth.signUp({ email, password, options: { emailRedirectTo: "https://zyraclip.com/login.html" } })
+    : await db.auth.signInWithPassword({ email, password });
+  say(error ? error.message : isNew ? "Check your email to confirm your account." : "");
   show();
-});
+}
 
-$("out").addEventListener("cl
+el("signin").onclick = () => send(false);
+el("signup").onclick = () => send(true);
+el("out").onclick = async () => { await db.auth.signOut(); show(); };
+say("Ready.");
+show();
+</script>
+</body>
+</html>
