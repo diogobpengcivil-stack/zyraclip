@@ -1,68 +1,93 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zyraclip — Sign in</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030503">
+  <meta name="description" content="Turn one long video into captioned short clips. Early access.">
+  <title>Zyraclip — Your next client is hiding in your last video</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="section-wrap" style="padding:40px 0">
-  <div class="section-heading"><h2>Your <em>account</em></h2></div>
-  <div class="lead-form" id="auth">
-    <label>Email<input id="email" type="email" autocomplete="email"></label>
-    <label>Password<input id="password" type="password"></label>
-    <button class="button" type="button" id="signin">Sign in</button>
-    <button class="button" type="button" id="signup">Create free account</button>
+<header class="site-header">
+  <a class="brand" href="#"><span class="brand-mark">▶</span><span>Zyraclip</span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#coaches">Coaches</a><a href="#inmobiliarias">Inmobiliarias</a><a href="#podcasts">Podcasts</a><a href="#pricing">Pricing</a><a href="login.html">Sign in</a>
+  </nav>
+  <div class="header-actions"><a class="signin" href="login.html">Sign in</a><a class="button button-small" href="login.html">Get early access <span>→</span></a></div>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+</header>
+
+<main>
+<section class="hero section-wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span>✦</span> EARLY ACCESS</div>
+    <h1>Your next client<br>is <em>hiding</em> in your<br>last video.</h1>
+    <p class="hero-description">One long video. <strong>Many chances to be seen.</strong> Captioned short clips, built to grab attention.</p>
+    <form class="link-form" id="heroForm">
+      <span class="youtube-icon">▶</span>
+      <input id="videoUrl" type="url" placeholder="Paste YouTube link here..." aria-label="YouTube video link">
+      <button class="button" type="submit">Preview it <span>→</span></button>
+    </form>
+    <div class="micro-benefits"><span>✓ Made for vertical video</span><span>✓ Captions + hooks</span><span>✓ Launching soon</span></div>
+    <div class="social-proof"><p><strong>Stop letting great moments go unseen.</strong></p></div>
   </div>
-  <div class="lead-form" id="account" style="display:none">
-    <p id="info"></p>
-    <button class="button" type="button" id="out">Sign out</button>
+</section>
+
+<section class="audience section-wrap" aria-label="Who Zyraclip is for">
+  <article class="audience-card coach" id="coaches">
+    <div class="audience-tag">◎ &nbsp; FOR COACHES</div>
+    <h2>Turn your calls<br>into <em>client magnets.</em></h2>
+    <p>Hooks, stories &amp; offers.</p>
+    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=900&auto=format&fit=crop&q=85" alt="Coach recording a video">
+    <a href="#product">Explore →</a>
+  </article>
+  <article class="audience-card real-estate" id="inmobiliarias">
+    <div class="audience-tag">⌂ &nbsp; PARA INMOBILIARIAS</div>
+    <h2>Convierte visitas<br>en <em>oportunidades.</em></h2>
+    <p>Cada recorrido, una nueva oportunidad.</p>
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&auto=format&fit=crop&q=85" alt="Modern house">
+    <a href="#product">Explore →</a>
+  </article>
+  <article class="audience-card podcaster" id="podcasts">
+    <div class="audience-tag">♩ &nbsp; FOR PODCASTS</div>
+    <h2>One episode.<br><em>More reach.</em></h2>
+    <p>Give every episode a longer life.</p>
+    <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=900&auto=format&fit=crop&q=85" alt="Podcast studio">
+    <a href="#product">Explore →</a>
+  </article>
+</section>
+
+<section class="product-section section-wrap" id="product">
+  <div class="section-heading"><p class="eyebrow">PREVIEW</p><h2>From long video to <em>ready-to-post.</em></h2><p>A visual preview of how Zyraclip will work.</p></div>
+  <div class="product-app">
+    <aside class="app-sidebar"><a class="app-brand" href="#">Zyra<span>clip</span></a><div class="side-item active">＋ &nbsp; New episode</div><div class="side-item">▦ &nbsp; My clips</div><div class="sidebar-bottom">Workspace preview</div></aside>
+    <div class="app-main">
+      <div class="steps"><span class="active" id="step1">1&nbsp; Paste</span><span id="step2">2&nbsp; Processing</span><span id="step3">3&nbsp; Editor</span><span id="step4">4&nbsp; Clips ready</span></div>
+      <div id="workflowScreen" class="workflow-screen">
+        <div class="workflow-intro"><span class="mini-kicker">NEW PROJECT</span><h3>Turn your episode into clips</h3><p>Paste a public YouTube link to see the preview.</p></div>
+        <form id="demoForm" class="demo-form"><label for="demoUrl">Video URL</label><input id="demoUrl" type="url" placeholder="https://youtube.com/watch?v=..." required><button class="button" type="submit">Show preview →</button><p class="fine-print">Preview only — no video is uploaded or processed.</p></form>
+      </div>
+    </div>
   </div>
-  <p id="msg" style="text-align:center;color:#fff">Script not loaded</p>
-  <p style="text-align:center"><a href="/">← Back to home</a></p>
+</section>
+
+<section class="pricing-section section-wrap" id="pricing">
+  <div class="section-heading"><p class="eyebrow">PLANS — COMING SOON</p><h2>Planned <em>pricing.</em></h2><p>No payments are being taken yet.</p></div>
+  <div class="retention-grid">
+    <article><h3>Starter · $29/month</h3><p>4 episodes per month.</p></article>
+    <article><h3>Growth · $59/month</h3><p>10 episodes per month.</p></article>
+    <article><h3>Pro · $99/month</h3><p>25 episodes per month.</p></article>
+  </div>
+</section>
+
+<section class="start-section section-wrap" id="start">
+  <div class="section-heading"><p class="eyebrow">EARLY ACCESS</p><h2>Save your <em>free trial.</em></h2><p>Create your account now.</p></div>
+  <p style="text-align:center"><a class="button" href="login.html">Create free account →</a></p>
+</section>
 </main>
-<script>
-window.onerror = m => { document.getElementById("msg").textContent = "Error: " + m; };
-window.onunhandledrejection = e => window.onerror(e.reason?.message || e.reason);
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const db = window.supabase.createClient(
-  "https://jcvwmordawehhuojhfgt.supabase.co",
-  "sb_publishable_guTKOuyJ-ISUrrftcpV9Nw_UL4UqGvb"
-);
-const el = id => document.getElementById(id);
-const say = text => { el("msg").textContent = text; };
-
-async function show() {
-  const { data: { session } } = await db.auth.getSession();
-  el("auth").style.display = session ? "none" : "";
-  el("account").style.display = session ? "" : "none";
-  if (!session) return;
-  const { data, error } = await db.from("profiles")
-    .select("trial_used, plan").single();
-  el("info").textContent = error ? error.message
-    : `${session.user.email} · Plan: ${data.plan} · Free trial: ${data.trial_used ? "used" : "available"}`;
-}
-
-async function send(isNew) {
-  const email = el("email").value.trim();
-  const password = el("password").value;
-  if (!email || password.length < 8) return say("Enter your email and a password with 8+ characters.");
-  say("Please wait...");
-  const { error } = isNew
-    ? await db.auth.signUp({ email, password, options: { emailRedirectTo: "https://zyraclip.com/login.html" } })
-    : await db.auth.signInWithPassword({ email, password });
-  say(error ? error.message : isNew ? "Check your email to confirm your account." : "");
-  show();
-}
-
-el("signin").onclick = () => send(false);
-el("signup").onclick = () => send(true);
-el("out").onclick = async () => { await db.auth.signOut(); show(); };
-say("Ready.");
-show();
-</script>
+<footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">▶</span><span>Zyraclip</span></a><p>© <span id="year"></span> Zyraclip.</p><a href="login.html">Sign in</a></footer>
+<script src="app.js"></script>
 </body>
 </html>
